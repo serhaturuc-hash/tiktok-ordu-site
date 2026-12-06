@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok Osmanlı Ordu — Satış</title>
+  <meta name="description" content="TikTok canlı yayınları için Osmanlı Ordu interaktif ekranı.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="wrap nav">
+    <div class="brand"><span class="mark">⚔</span> Fetih Studio</div>
+    <a class="ghost" href="#siparis">Sipariş ver</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">TikTok Live için interaktif sahne</p>
+        <h1>Yayınında bir <span>Osmanlı Ordusu</span> yürüsün.</h1>
+        <p class="lead">İzleyici yoruma “katıl” yazar, hediye atar; ordu büyür, rütbe yükselir. Yayın ekranına bağlanan hazır sistem.</p>
+        <div class="cta-row">
+          <a class="btn" id="buyBtn" href="#siparis">Satın al / Ön sipariş</a>
+          <div class="price-pill"><span id="price">—</span> <small>tek lisans</small></div>
+        </div>
+        <div class="meta">
+          <span>Mac & Windows</span><span>Test modu</span><span>Canlı TikTok modu</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="screen">
+          <div class="screen-top">FETİH YOLU</div>
+          <div class="screen-mid">
+            <div class="soldier-row">
+              <span>🪖</span><span>🪖</span><span>🥁</span><span>🚩</span><span>⚔️</span><span>👑</span>
+            </div>
+            <div class="bar"><div class="bar-in"></div></div>
+            <p class="screen-sub">Yorum: “katıl” → orduya katılır</p>
+          </div>
+          <div class="chips">
+            <div class="chip">🎁 Hediye → rütbe</div>
+            <div class="chip">💬 Yorum → asker</div>
+            <div class="chip">❤️ Beğeni → destek</div>
+          </div>
+        </div>
+        <p class="card-note">Gerçek ürün: <b>TikTokOrdu</b> (masaüstündeki proje) satış paketi.</p>
+      </div>
+    </section>
+
+    <section class="wrap grid3">
+      <div class="feat">
+        <div class="feat-ic">💬</div>
+        <h3>Yorumla katılım</h3>
+        <p>“katıl” yazan izleyici orduda görünür. Yayın etkileşimini oyuna çevirir.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ic">🎁</div>
+        <h3>Hediye = rütbe</h3>
+        <p>Hediyeler asker, davulcu, sancaktar, ağa ve padişah gibi rollere dönüşür.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ic">⚡</div>
+        <h3>Kolay kurulum</h3>
+        <p>Yerelde çalıştır, yayın ekranını aç, test et; canlı yayın adını girip bağlan.</p>
+      </div>
+    </section>
+
+    <section class="wrap detail">
+      <div>
+        <p class="eyebrow">Pakete dahil</p>
+        <h2>İlk ürün: Osmanlı Ordu</h2>
+        <ul class="ticks" id="includes"></ul>
+      </div>
+      <div class="box">
+        <h3>Nasıl çalışır?</h3>
+        <ol class="steps">
+          <li><b>Sipariş</b> bırakırsın.</li>
+          <li><b>Ödeme</b> bağlantısı gönderilir (iyzico/Shopier/PayTR eklenebilir).</li>
+          <li><b>Dosya + kurulum</b> teslim edilir.</li>
+        </ol>
+        <p class="muted small">Not: Ödeme altyapısı bu sürümde “sipariş al + manuel ödeme linki” olarak hazır. Sağlayıcı anahtarları verilince otomatik ödemeye bağlanır.</p>
+      </div>
+    </section>
+
+    <section class="wrap order" id="siparis">
+      <div>
+        <p class="eyebrow">Sipariş</p>
+        <h2>Paketi ayırt</h2>
+        <p class="muted">Formu doldur; sipariş panele düşer. Ödeme linkini seninle paylaşırız.</p>
+      </div>
+      <form id="orderForm" class="form">
+        <label>Ad Soyad<input name="name" required placeholder="Adınız" autocomplete="name"></label>
+        <label>E-posta<input name="email" type="email" required placeholder="ornek@mail.com" autocomplete="email"></label>
+        <label>Not (opsiyonel)<textarea name="note" rows="3" placeholder="Windows/Mac, yayın hesabı vb."></textarea></label>
+        <button class="btn full" type="submit">Sipariş oluştur</button>
+        <p id="formMsg" class="form-msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <div>© <span id="y"></span> Fetih Studio</div>
+    <div class="muted">TikTokOrdu dijital ürün satış sayfası</div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
