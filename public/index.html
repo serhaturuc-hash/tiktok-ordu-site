@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div class="bg"></div>
   <header class="wrap nav">
     <div class="brand"><span class="mark">⚔</span> Fetih Studio</div>
-    <a class="ghost" href="#siparis">Sipariş ver</a>
+    <a class="ghost" data-buy href="#satin-al">Satın al</a>
   </header>
 
   <main>
@@ -24,8 +24,8 @@
         <h1>Yayınında bir <span>Osmanlı Ordusu</span> yürüsün.</h1>
         <p class="lead">İzleyici yoruma “katıl” yazar, hediye atar; ordu büyür, rütbe yükselir. Yayın ekranına bağlanan hazır sistem.</p>
         <div class="cta-row">
-          <a class="btn" id="buyBtn" href="#siparis">Satın al / Ön sipariş</a>
-          <div class="price-pill"><span id="price">—</span> <small>tek lisans</small></div>
+          <a class="btn" data-buy id="buyBtn" href="#satin-al">Satın al</a>
+          <div class="price-pill"><span id="price">50 TRY</span> <small>tek lisans</small></div>
         </div>
         <div class="meta">
           <span>Mac & Windows</span><span>Test modu</span><span>Canlı TikTok modu</span>
@@ -47,7 +47,7 @@
             <div class="chip">❤️ Beğeni → destek</div>
           </div>
         </div>
-        <p class="card-note">Gerçek ürün: <b>TikTokOrdu</b> (masaüstündeki proje) satış paketi.</p>
+        <p class="card-note">Gerçek ürün: <b>TikTokOrdu</b> dijital paket.</p>
       </div>
     </section>
 
@@ -65,7 +65,7 @@
       <div class="feat">
         <div class="feat-ic">⚡</div>
         <h3>Kolay kurulum</h3>
-        <p>Yerelde çalıştır, yayın ekranını aç, test et; canlı yayın adını girip bağlan.</p>
+        <p>İndir, çalıştır, yayın adını gir. Test modu dahil.</p>
       </div>
     </section>
 
@@ -75,30 +75,17 @@
         <h2>İlk ürün: Osmanlı Ordu</h2>
         <ul class="ticks" id="includes"></ul>
       </div>
-      <div class="box">
-        <h3>Nasıl çalışır?</h3>
+      <div class="box" id="satin-al">
+        <h3>Satın alma</h3>
         <ol class="steps">
-          <li><b>Sipariş</b> bırakırsın.</li>
-          <li><b>Ödeme</b> bağlantısı gönderilir (iyzico/Shopier/PayTR eklenebilir).</li>
-          <li><b>Dosya + kurulum</b> teslim edilir.</li>
+          <li><b>Satın al</b> butonuna bas.</li>
+          <li><b>Shopier</b> güvenli ödeme sayfasında kartınla öde.</li>
+          <li><b>Teslimat</b> ödeme sonrası sağlanır.</li>
         </ol>
-        <p class="muted small">Not: Ödeme altyapısı bu sürümde “sipariş al + manuel ödeme linki” olarak hazır. Sağlayıcı anahtarları verilince otomatik ödemeye bağlanır.</p>
+        <a class="btn full" data-buy href="#satin-al" style="margin-top:18px;text-align:center">Güvenli ödemeye git</a>
+        <p id="buyMsg" class="form-msg" aria-live="polite"></p>
+        <p class="muted small">Ödeme Shopier üzerinden alınır. Kart bilgileri bu sitede tutulmaz.</p>
       </div>
-    </section>
-
-    <section class="wrap order" id="siparis">
-      <div>
-        <p class="eyebrow">Sipariş</p>
-        <h2>Paketi ayırt</h2>
-        <p class="muted">Formu doldur; sipariş panele düşer. Ödeme linkini seninle paylaşırız.</p>
-      </div>
-      <form id="orderForm" class="form">
-        <label>Ad Soyad<input name="name" required placeholder="Adınız" autocomplete="name"></label>
-        <label>E-posta<input name="email" type="email" required placeholder="ornek@mail.com" autocomplete="email"></label>
-        <label>Not (opsiyonel)<textarea name="note" rows="3" placeholder="Windows/Mac, yayın hesabı vb."></textarea></label>
-        <button class="btn full" type="submit">Sipariş oluştur</button>
-        <p id="formMsg" class="form-msg" aria-live="polite"></p>
-      </form>
     </section>
   </main>
 
@@ -106,6 +93,6 @@
     <div>© <span id="y"></span> Fetih Studio</div>
     <div class="muted">TikTokOrdu dijital ürün satış sayfası</div>
   </footer>
-  <script src="/app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

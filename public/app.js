@@ -1,42 +1,45 @@
+const PAYMENT_LINK = 'https://www.shopier.com/SHOPIER_LINKINI_BURAYA_KOY'; // Shopier aktif olunca buraya ürün linkini yapıştır
 const $ = (id) => document.getElementById(id);
 const fmt = (n, c) => new Intl.NumberFormat('tr-TR').format(n) + ' ' + c;
 
-async function loadProduct() {
-  const r = await fetch('/api/product');
-  const p = await r.json();
-  $('price').textContent = fmt(p.price, p.currency);
+const PRODUCT = {
+  name: 'TikTok Osmanlı Ordu',
+  price: 50,
+  currency: 'TRY',
+  includes: [
+    'TikTokOrdu uygulama dosyaları',
+    'Mac ve Windows çalıştırma rehberi',
+    'Test modu ve canlı yayın modu',
+    'Temel kurulum desteği'
+  ]
+};
+
+function setLinks() {
+  const href = PAYMENT_LINK;
+  document.querySelectorAll('[data-buy]').forEach((el) => {
+    el.href = href;
+    el.addEventListener('click', (e) => {
+      if (href.includes('SHOPIER_LINKINI_BURAYA_KOY')) {
+        e.preventDefault();
+        const msg = $('buyMsg');
+        msg.textContent = 'Ödeme linki yakında eklenecek. Shopier hesabı aktif olunca bu buton doğrudan ödeme sayfasına gidecek.';
+        msg.className = 'form-msg err';
+      }
+    });
+  });
+}
+
+function loadProduct() {
+  $('price').textContent = fmt(PRODUCT.price, PRODUCT.currency);
   const ul = $('includes');
   ul.innerHTML = '';
-  for (const item of p.includes) {
+  for (const item of PRODUCT.includes) {
     const li = document.createElement('li');
     li.textContent = item;
     ul.appendChild(li);
   }
 }
 
-$('orderForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const msg = $('formMsg');
-  msg.className = 'form-msg';
-  msg.textContent = 'Gönderiliyor...';
-  const form = e.currentTarget;
-  const data = Object.fromEntries(new FormData(form).entries());
-  try {
-    const r = await fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    const out = await r.json();
-    if (!r.ok) throw new Error(out.error || 'Hata oluştu.');
-    msg.className = 'form-msg ok';
-    msg.textContent = `Sipariş alındı (${out.order.id}). Ödeme bağlantısı için e-posta ile dönüş yapılacak.`;
-    form.reset();
-  } catch (err) {
-    msg.className = 'form-msg err';
-    msg.textContent = err.message || 'Bir sorun oluştu.';
-  }
-});
-
 $('y').textContent = new Date().getFullYear();
-loadProduct().catch(() => { $('price').textContent = '50 TRY'; });
+loadProduct();
+setLinks();
