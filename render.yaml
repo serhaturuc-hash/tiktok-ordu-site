@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: tiktok-ordu-site
+    env: node
+    plan: free
+    buildCommand: npm install --omit=dev || true
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true
