@@ -1,4 +1,4 @@
-const PAYMENT_LINK = 'https://www.shopier.com/SHOPIER_LINKINI_BURAYA_KOY'; // Shopier aktif olunca buraya ürün linkini yapıştır
+const PAYMENT_LINK = 'https://www.shopier.com/ordu23/53913837';
 const $ = (id) => document.getElementById(id);
 const fmt = (n, c) => new Intl.NumberFormat('tr-TR').format(n) + ' ' + c;
 
@@ -18,14 +18,8 @@ function setLinks() {
   const href = PAYMENT_LINK;
   document.querySelectorAll('[data-buy]').forEach((el) => {
     el.href = href;
-    el.addEventListener('click', (e) => {
-      if (href.includes('SHOPIER_LINKINI_BURAYA_KOY')) {
-        e.preventDefault();
-        const msg = $('buyMsg');
-        msg.textContent = 'Ödeme linki yakında eklenecek. Shopier hesabı aktif olunca bu buton doğrudan ödeme sayfasına gidecek.';
-        msg.className = 'form-msg err';
-      }
-    });
+    el.target = '_blank';
+    el.rel = 'noopener noreferrer';
   });
 }
 
